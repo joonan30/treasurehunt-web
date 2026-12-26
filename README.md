@@ -1,52 +1,51 @@
-# Treasure Hunt - Interactive Unix Tutorial
+# 서울 유닉스 보물찾기 (Seoul Unix Treasure Hunt)
 
-> **[https://joonan30.github.io/treasurehunt-web/](https://joonan30.github.io/treasurehunt-web/)**
+> [https://joonan30.github.io/treasurehunt-web/](https://joonan30.github.io/treasurehunt-web/)
 
-브라우저에서 바로 유닉스 명령어를 배울 수 있는 인터랙티브 보물찾기 게임입니다.
+서울 명소 33곳과 15,874개 디렉터리를 배경으로 브라우저에서 바로 유닉스 명령어를 익히는 인터랙티브 보물찾기 게임입니다.
 
-개인 컴퓨터에 터미널을 설치할 필요 없이, 웹 브라우저만 있으면 누구나 바로 시작할 수 있습니다.
+별도 프로그램을 설치하지 않고 웹 브라우저만 열면 바로 시작할 수 있습니다.
 
-## What is this?
+## 소개
 
-This is a browser-based interactive Unix command tutorial, presented as a treasure hunt game. Originally created as a Perl script ([treasureHunt_v2_kor.pl](https://github.com/JunKimCNU/JunKimLabTutorial/tree/main/task01_linux_tutorial)) by **Stephan J Sanders** (UCSF / Woods Hole MBL) and translated into Korean by **Jun Kim**, this web version recreates the full experience in a virtual terminal that runs entirely in your browser — no installation required.
+도시 지도 제작자 서윤이 서울 전역 33개 명소와 15,874개 가상 디렉터리 속에 13개의 현장 메모와 황금 서울 지도함을 숨겨 두었습니다. 종로 지도방의 첫 편지에서 출발해 남산서울타워, 광화문, 인사동, 한강공원, 반포대교, 북촌 한옥마을, 서울숲, 청계천, 롯데월드타워, 홍대, 북한산, 성수동을 거쳐 최종 목적지인 광장시장의 보물함을 여는 14단계 모험으로 구성되어 있습니다.
 
-## How to Play
+This browser-based interactive Unix tutorial places learners inside a 15,874-directory virtual filesystem modeled after 33 Seoul landmarks. Follow urban cartographer Seoyun's 13 field notes from Jongno through Namsan Seoul Tower, Gwanghwamun, Insadong, Hangang Park, Banpo Bridge, Bukchon Hanok Village, Seoul Forest, Cheonggyecheon, Lotte World Tower, Hongdae, Bukhansan, and Seongsu to decode the cipher and unlock the Golden Map Box at Gwangjang Market.
 
-1. **[사이트 접속](https://joonan30.github.io/treasurehunt-web/)** (위 링크 클릭)
-2. `cat Clue01_S.txt` 를 입력하여 첫 번째 단서를 읽기
-3. 단서를 따라가며 유닉스 명령어를 하나씩 배우기
-4. 총 13개의 단서를 모아 최종 보물을 찾으면 클리어!
+## 플레이 방법
 
-## Commands You'll Learn
+1. [서울 유닉스 보물찾기 열기](https://joonan30.github.io/treasurehunt-web/)
+2. `cat Clue01_G.txt` 를 입력해 종로 지도방에 남은 첫 편지 읽기
+3. 서울 명소 13곳을 돌며 유닉스 명령어로 단서를 모으고 13글자 암호 해독하기
+4. 최종 목적지에서 `grep`으로 해치(`haechi`) 열쇠 번호를 찾아 `key.txt`에 저장하고 `perl openLock.pl`로 황금 지도함 열기
+
+## 익히는 명령어
 
 | Command | Description |
 |---------|-------------|
-| `cd` | 디렉토리 이동 (Change directory) |
-| `ls` | 파일 목록 보기 (List files) |
-| `cat` | 파일 내용 읽기 (Print file contents) |
-| `mkdir` | 디렉토리 만들기 (Make directory) |
-| `cp` | 파일 복사 (Copy) |
-| `mv` | 파일 이동/이름변경 (Move/rename) |
-| `rm` | 파일 삭제 (Remove) |
-| `grep` | 문자열 검색 (Search text) |
-| `tail` | 파일 끝부분 보기 (View end of file) |
-| `gunzip` | 압축 해제 (Decompress) |
-| `perl` | 스크립트 실행 (Run script) |
-| `nano` | 텍스트 편집 (Text editor) |
-| `Tab` | 자동완성 (Auto-complete) |
+| `cd` | 디렉터리 이동 (상대 경로, 절대 경로, `~`, `-`) |
+| `ls` | 파일 목록과 메타데이터, 바이트 크기 정렬 (`ls -la`, `ls -lS`) |
+| `cat` | 파일 내용 출력 |
+| `mkdir` | 디렉터리 생성 |
+| `cp` | 파일 복사 |
+| `mv` | 파일 이동과 이름 변경 |
+| `rm` | 영구 삭제 (휴지통 없음) |
+| `gunzip` | `.gz` 압축 해제 |
+| `perl` | Perl 스크립트 실행과 `>` 출력 리다이렉션 |
+| `tail` / `head` | 파일 끝부분, 앞부분 확인 |
+| `grep` | 대용량 파일에서 문자열 검색 (`-i`, `-n` 지원) |
+| `nano` / `less` | 내장 텍스트 편집기와 페이저 |
+| `Tab` | 긴 서울 산책로 경로 자동완성 |
 
-## Features
+## 주요 기능
 
-- **Virtual Terminal** — ~15,000개 디렉토리와 가상 파일시스템이 브라우저에서 동작
-- **Tab Completion** — 실제 터미널처럼 Tab 키로 경로 자동완성
-- **Command History** — 화살표 키(↑↓)로 이전 명령어 탐색
-- **Guide Cat (Nabi)** — 오른쪽 패널에서 고양이 캐릭터가 힌트 제공
-- **Progress Tracking** — 발견한 단서 수와 진행률 표시
-- **KOR / ENG Toggle** — 가이드 패널 한국어/영어 전환
-- **Celebration Effect** — 보물 발견 시 레인보우 축하 효과!
+- 가상 파일시스템: 서울 명소 33곳, 15,874개 디렉터리가 외부 서버 없이 브라우저 메모리에서 즉시 동작
+- Tab 자동완성 및 명령어 이력: 최장 공통 접두사(LCP) 기반 자동완성과 화살표 키(`↑`/`↓`) 이력 탐색
+- 길잡이 고양이 나비(Nabi): 오른쪽 패널에서 현재 단계에 맞는 힌트와 13글자 암호 진행 상황을 실시간 표시
+- 한국어 / English 실시간 전환: UI, 안내 문구, `man` 페이지, 모든 단서 본문을 두 언어로 즉시 전환 (`?lang=en` 지원)
+- 내장 `nano` 편집기, `less` 페이저, `wc`, `help`, `man`, `reset` 지원
 
 ## Credits
 
-- **Original script**: Stephan J Sanders (University of Oxford; created at MBL, Woods Hole, MA)
-- **Korean translation**: Jun Kim ([JunKimLabTutorial](https://github.com/JunKimCNU/JunKimLabTutorial))
-- **Web version**: Joon An
+- Original Unix Treasure Hunt concept: Stephan J. Sanders (University of Oxford; created at MBL, Woods Hole, MA)
+- Seoul Edition story and Web Terminal: Joon An
