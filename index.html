@@ -198,6 +198,19 @@ body{
 .clue-checklist li.found{color:var(--teal)}
 .clue-checklist li.found::before{content:'✓ ';color:var(--teal)}
 .clue-checklist li:not(.found)::before{content:'○ ';color:var(--dim)}
+.egg-box{
+  margin-top:9px;
+  padding-top:8px;
+  border-top:1px dashed var(--border);
+  font-size:11px;
+}
+.egg-head{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:5px}
+.egg-pills{display:flex;flex-wrap:wrap;gap:4px}
+.egg-pill{
+  padding:2px 6px;border-radius:999px;border:1px solid var(--border);
+  color:var(--dim);background:#12171e;font-size:10.5px;
+}
+.egg-pill.found{border-color:rgba(240,182,76,.6);color:var(--amber);background:rgba(240,182,76,.1)}
 
 /* Command ref */
 .cmd-ref{font-size:12px;color:var(--muted);line-height:1.65;white-space:pre-line}
@@ -231,6 +244,64 @@ body{
 }
 .welcome-title{color:var(--amber);font-weight:700;font-size:15px;margin-bottom:4px}
 .welcome-meta{color:var(--muted);font-size:12px;line-height:1.5}
+
+/* === ANSI Colored ASCII Easter Egg Scenes === */
+.ascii-scene{
+  margin:8px 0 12px;
+  padding:10px 14px;
+  border:1px solid #2b3544;
+  border-radius:8px;
+  background:#090d13;
+  max-width:650px;
+  overflow-x:auto;
+}
+.ascii-scene.scene-yeouido{border-color:rgba(255,169,77,.48);background:linear-gradient(180deg,#080c16 0%,#0b1020 75%,#091522 100%)}
+.ascii-scene.scene-lotte{border-color:rgba(88,166,255,.48);background:linear-gradient(180deg,#070d19 0%,#0d1528 75%,#081927 100%)}
+.ascii-scene.scene-naksan{border-color:rgba(192,132,252,.5);background:linear-gradient(180deg,#0c081a 0%,#130f26 70%,#0d1321 100%)}
+.ascii-header{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:11.5px;color:var(--amber);font-weight:700;margin-bottom:6px;
+}
+.ascii-badge{
+  font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;
+  background:rgba(240,182,76,.14);border:1px solid rgba(240,182,76,.45);color:var(--amber);
+}
+.ascii-art{
+  font-family:'Menlo','Consolas','SFMono-Regular','Courier New',monospace;
+  font-size:12.5px;
+  line-height:1.22;
+  white-space:pre;
+  margin:0;
+  color:#8b949e;
+  letter-spacing:0;
+}
+.ascii-caption{
+  margin-top:8px;
+  padding-top:6px;
+  border-top:1px solid rgba(255,255,255,.08);
+  font-size:12px;
+  line-height:1.48;
+  color:#c5d1de;
+  white-space:normal;
+  word-break:keep-all;
+}
+.a-g{color:#ffd43b;font-weight:700}
+.a-a{color:#ffa94d}
+.a-r{color:#ff6b8b;font-weight:700}
+.a-x{color:#ff4d4f;font-weight:700}
+.a-c{color:#56e0e8;font-weight:700}
+.a-b{color:#58a6ff;font-weight:700}
+.a-i{color:#4d78b8}
+.a-v{color:#c084fc;font-weight:700}
+.a-p{color:#9d6bff}
+.a-m{color:#f472b6;font-weight:700}
+.a-t{color:#4cc9a0;font-weight:700}
+.a-w{color:#f0f6fc;font-weight:700}
+.a-s{color:#9aa4b0}
+.a-d{color:#4b5868}
+@media(max-width:600px){
+  .ascii-art{font-size:9.5px;line-height:1.18}
+}
 
 /* === Nano editor === */
 #nano-overlay{
@@ -389,6 +460,13 @@ body{
         <span id="cipher-text">암호: -------------</span>
       </div>
       <ul class="clue-checklist" id="checklist"></ul>
+      <div class="egg-box">
+        <div class="egg-head">
+          <span id="lbl-eggs">숨은 서울 야경</span>
+          <span id="egg-count">0 / 3</span>
+        </div>
+        <div class="egg-pills" id="egg-pills"></div>
+      </div>
     </div>
 
     <div class="sb-section">
@@ -475,7 +553,7 @@ const LONG_DIRS = [
   'atSunriseLookWhereTheFirstRayMeetsTheHanRiverSkyline'
 ];
 const DIRS2 = [...DIRS1, ...LONG_DIRS];
-const CMDS = ['cat','cd','clear','cp','echo','grep','gunzip','head','help','history','less','ls','man','mkdir','more','mv','nano','perl','pwd','reset','rm','tail','touch','vi','wc','whoami'];
+const CMDS = ['cat','cd','clear','cp','echo','grep','gunzip','head','help','history','less','look','ls','man','mkdir','more','mv','nano','perl','pwd','reset','rm','tail','touch','vi','wc','whoami'];
 
 const L = {
   kor: {
@@ -486,6 +564,8 @@ const L = {
     nabiName: '나비 (Nabi) | 서울 길잡이 고양이',
     progressTitle: '진행 상황',
     cipherPrefix: '암호: ',
+    eggsTitle: '숨은 서울 야경',
+    eggLabels: { yeouido: 'yeouido', lotte: 'jamsil/lotteTower', naksan: 'naksanPark' },
     cmdRefTitle: '명령어 도움말',
     credit: '원작 개념: Stephan J. Sanders (Oxford / MBL Woods Hole) | 서울판, 웹 구현: Joon An',
     clueLabels: [
@@ -516,7 +596,8 @@ const L = {
       '<span class="cmd">grep</span> <span class="desc">패턴 파일: 문자열 검색</span>\n' +
       '<span class="cmd">tail</span> <span class="desc">파일: 마지막 줄 보기</span>\n' +
       '<span class="cmd">perl</span> <span class="desc">파일.pl: 스크립트 실행</span>\n' +
-      '<span class="cmd">nano</span> <span class="desc">파일: 텍스트 편집기</span>',
+      '<span class="cmd">nano</span> <span class="desc">파일: 텍스트 편집기</span>\n' +
+      '<span class="cmd">look</span><span class="desc">: 현재 명소 풍경 보기</span>',
     celebTitle: '축하합니다!\n광장시장 보물함을 열었습니다!',
     celebSub: '서울 명소 33곳, 15,874개 디렉터리를 누비며\n서윤의 황금 서울 지도를 찾아냈습니다.',
     celebDismiss: '아무 곳이나 클릭하거나 Esc 키를 누르면 터미널로 돌아갑니다',
@@ -537,6 +618,7 @@ const L = {
       "toteBag의 13글자 암호(GWANGJANG 5N 5W)가 가리키는 곳으로 이동해\ngrep haechi로 숫자를 찾고 key.txt에 저장한 뒤\nperl openLock.pl을 실행하세요!"
     ],
     nabiExcited: '야옹! 서울 단서를 하나 찾았습니다.\n다음 명소로 출발해 볼까요?',
+    nabiEgg: '야옹! 숨겨진 서울 야경 이스터에그를\n발견했습니다! look으로 다시 볼 수 있습니다.',
     nabiTreasure: '야아옹! 14단계 완주 완료!\n광장시장의 황금 지도함을 열었습니다!'
   },
   eng: {
@@ -547,6 +629,8 @@ const L = {
     nabiName: 'Nabi | Seoul Rooftop Guide Cat',
     progressTitle: 'Progress',
     cipherPrefix: 'Cipher: ',
+    eggsTitle: 'Hidden Seoul Views',
+    eggLabels: { yeouido: 'yeouido', lotte: 'jamsil/lotteTower', naksan: 'naksanPark' },
     cmdRefTitle: 'Command Reference',
     credit: 'Original concept: Stephan J. Sanders (Oxford / MBL Woods Hole) | Seoul edition & Web: Joon An',
     clueLabels: [
@@ -577,7 +661,8 @@ const L = {
       '<span class="cmd">grep</span> <span class="desc">pattern file — search text</span>\n' +
       '<span class="cmd">tail</span> <span class="desc">file — view last lines</span>\n' +
       '<span class="cmd">perl</span> <span class="desc">file.pl — run script</span>\n' +
-      '<span class="cmd">nano</span> <span class="desc">file — text editor</span>',
+      '<span class="cmd">nano</span> <span class="desc">file — text editor</span>\n' +
+      '<span class="cmd">look</span> <span class="desc">— view landmark scene</span>',
     celebTitle: 'Congratulations!\nGwangjang Treasure Unlocked!',
     celebSub: 'You navigated 15,874 directories across 33 Seoul landmarks and opened Seoyun\'s Golden Atlas.',
     celebDismiss: 'Click anywhere or press Esc to return to the terminal',
@@ -598,6 +683,7 @@ const L = {
       "Follow the 13-character cipher (GWANGJANG 5N 5W),\ngrep haechi, save the number in key.txt,\nand run 'perl openLock.pl'!"
     ],
     nabiExcited: 'Meow! Clue recorded.\nReady for the next Seoul landmark!',
+    nabiEgg: 'Meow! Hidden Seoul night Easter egg found!\nType look anytime to replay it.',
     nabiTreasure: 'MEOOOW! All 14 stages clear!\nThe Golden Map Box is open!'
   }
 };
@@ -906,8 +992,576 @@ function rc(text) {
 
 // ===== State =====
 const foundClues = new Array(14).fill(false);
+const foundEggs = { yeouido: false, lotte: false, naksan: false };
 let nabiMoodTimer = null;
 let perl11Timer = null;
+let activeSceneTimer = null;
+
+function stopActiveScene() {
+  if (activeSceneTimer) {
+    clearInterval(activeSceneTimer);
+    activeSceneTimer = null;
+  }
+}
+
+// ===== ANSI-Colored ASCII Easter Eggs =====
+const LANDMARK_TO_EGG = {
+  yeouido: 'yeouido',
+  jamsil: 'lotte',
+  lotteTower: 'lotte',
+  naksanPark: 'naksan'
+};
+
+const LANDMARK_VIEWS = {
+  kor: {
+    _home: '종로의 오래된 고서점 지도 코너다. 서윤의 서울 지도 아카이브가 이곳에서 시작된다.',
+    namsanTower: '남산서울타워 전망대다. 서울 사방의 산과 한강이 한눈에 펼쳐진다.',
+    gyeongbokgung: '경복궁 근정전 앞마당이다. 단청 처마 너머로 북악산 능선이 맑게 보인다.',
+    gwanghwamun: '광화문 앞 해치 석상이 묵직하게 광장을 지키고 서 있다.',
+    bukchon: '북촌 한옥마을의 기와지붕들이 완만한 언덕을 따라 겹겹이 이어진다.',
+    insadong: '인사동 골목마다 한지 가게와 필방의 은은한 먹향이 감돈다.',
+    cheonggye: '도심 한가운데로 청계천 물줄기가 맑은 소리를 내며 흘러간다.',
+    myeongdong: '명동 거리의 네온사인과 활기찬 발걸음이 밤까지 이어진다.',
+    seongsu: '붉은 벽돌 창고와 작은 공방들이 어우러진 성수동 골목이다.',
+    hangangPark: '시원한 강바람이 부는 한강공원 강변이다. 저 멀리 유람선 불빛이 흔들린다.',
+    banpoBridge: '반포대교 달빛무지개분수가 강 위로 화려한 물줄기를 뿜어 올린다.',
+    dongdaemun: '동대문의 은빛 곡선 지붕과 옛 흥인지문이 나란히 밤을 밝힌다.',
+    hongdae: '홍대 거리 곳곳에서 기타 선율과 버스킹 노랫소리가 울려 퍼진다.',
+    itaewon: '남산 자락 아래 다양한 골목과 불빛이 어우러진 이태원 언덕이다.',
+    gangnam: '높은 유리 빌딩 숲 사이로 강남의 불빛이 촘촘하게 반짝인다.',
+    coexLibrary: '천장까지 닿는 거대한 서가가 별빛처럼 펼쳐진 별마당 도서관이다.',
+    seoulForest: '은행나무 숲길과 사슴 방사장이 고요하게 어우러진 서울숲이다.',
+    bukhansan: '북한산 백운대의 웅장한 화강암 봉우리가 서울 북쪽 하늘을 받치고 있다.',
+    noryangjin: '새벽부터 활기가 넘치는 노량진 거리의 등불이 환하다.',
+    garosugil: '은행나무 가로수가 양옆으로 늘어선 아늑한 산책길이다.',
+    daehakro: '소극장 포스터와 붉은 벽돌 건물이 반기는 대학로 거리다.',
+    ikseondong: '좁은 한옥 골목마다 따뜻한 등불이 켜진 익선동이다.',
+    euljiro: '오래된 인쇄소 간판과 은은한 골목 조명이 공존하는 을지로다.',
+    jongno: '서울의 오랜 역사와 책방 골목이 살아 숨 쉬는 종로다.',
+    yongsan: '남산과 한강 사이를 잇는 용산의 드넓은 숲과 철길 풍경이다.',
+    seochon: '인왕산 자락 아래 조용한 골목과 작은 책방이 숨은 서촌이다.',
+    sinchon: '활기찬 거리 음악과 서점이 어우러진 신촌 골목이다.',
+    olympicPark: '드넓은 잔디 언덕과 나홀로나무가 한눈에 들어오는 올림픽공원이다.',
+    gwangjang: '고소한 빈대떡 향과 활기찬 시장 불빛이 넘치는 광장시장이다.',
+    changdeok: '창덕궁 후원의 고요한 연못 위로 단풍잎이 잔잔하게 떠 있다.'
+  },
+  eng: {
+    _home: 'An old Jongno map shop where Seoyun\'s 15,874-directory Seoul archive begins.',
+    namsanTower: 'Namsan Seoul Tower Observatory: mountains and the Han River stretch across every horizon.',
+    gyeongbokgung: 'Gyeongbokgung Palace courtyard beneath the clear ridge of Mount Bugaksan.',
+    gwanghwamun: 'The stone Haechi statues stand watch in front of Gwanghwamun Gate.',
+    bukchon: 'Curved tile roofs of Bukchon Hanok Village cascade down the quiet hillside.',
+    insadong: 'Traditional hanji paper shops and ink scent line the alleys of Insadong.',
+    cheonggye: 'Clear water murmurs along Cheonggyecheon Stream right through downtown Seoul.',
+    myeongdong: 'Bright storefronts and evening crowds fill the avenues of Myeongdong.',
+    seongsu: 'Red-brick workshops and craft studios line the streets of Seongsu.',
+    hangangPark: 'A cool breeze sweeps across Hangang Park as evening ferries glide past.',
+    banpoBridge: 'Banpo Bridge\'s Moonlight Rainbow Fountain arcs in glowing ribbons over the water.',
+    dongdaemun: 'Silver flowing architecture meets historic Heunginjimun Gate at Dongdaemun.',
+    hongdae: 'Acoustic guitars and street music echo along the lively corners of Hongdae.',
+    itaewon: 'Sloping lanes and warm lights overlook the valley beneath Namsan in Itaewon.',
+    gangnam: 'Tall glass towers shimmer across the bustling skyline of Gangnam.',
+    coexLibrary: 'Towering bookshelves rise to the glass ceiling inside Starfield Library.',
+    seoulForest: 'Golden ginkgo paths wind quietly beside the deer enclosure of Seoul Forest.',
+    bukhansan: 'Pale granite peaks of Bukhansan crown the northern skyline of Seoul.',
+    noryangjin: 'Bright lanterns glow over the lively streets of Noryangjin.',
+    garosugil: 'Ginkgo trees arch gracefully over both sides of Garosugil.',
+    daehakro: 'Playbills and brick theaters greet visitors along Daehakro.',
+    ikseondong: 'Warm lanterns illuminate the narrow hanok alleys of Ikseondong.',
+    euljiro: 'Vintage print-shop signs and cozy alley lights mingle across Euljiro.',
+    jongno: 'Historic avenues and old bookshops anchor the heart of Jongno.',
+    yongsan: 'Open parkland and tracks bridge Namsan and the Han River in Yongsan.',
+    seochon: 'Quiet lanes and indie bookshops nestle at the foot of Mount Inwangsan in Seochon.',
+    sinchon: 'Lively street music and cafés brighten the lanes of Sinchon.',
+    olympicPark: 'Rolling green hills and the iconic lone tree open across Olympic Park.',
+    gwangjang: 'Savory bindaetteok stalls and glowing lanterns bustle inside Gwangjang Market.',
+    changdeok: 'Quiet reflections drift across the garden pond of Changdeokgung Secret Garden.'
+  }
+};
+
+function renderColoredArt(artLines, colLines) {
+  const valid = new Set(['g','a','r','x','c','b','i','v','p','m','t','w','s','d']);
+  return artLines.map((line, r) => {
+    const cm = (colLines && colLines[r]) || '';
+    let out = '';
+    let cur = '';
+    let buf = '';
+    const flush = () => {
+      if (!buf) return;
+      out += cur ? '<span class="a-' + cur + '">' + esc(buf) + '</span>' : esc(buf);
+      buf = '';
+    };
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      const code = ch === ' ' ? '' : (valid.has(cm[i]) ? cm[i] : '');
+      if (code !== cur) { flush(); cur = code; }
+      buf += ch;
+    }
+    flush();
+    return out;
+  }).join('\n');
+}
+
+const YEOUIDO_BASE_ART = [
+  '                                            /\\            ',
+  '                                           /63\\    __     ',
+  '      __    ___                           /||||\\  |::|    ',
+  ' ====+==+==+===+====+====+====+====+==== /||||||\\ |::|===='
+];
+const YEOUIDO_BASE_COL = [
+  '                                            gg            ',
+  '                                           gaag    ss     ',
+  '      ss    sss                           gaaaag  sbbs    ',
+  ' aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa gaaaaaag sbbsssss'
+];
+
+const EASTER_EGGS = {
+  yeouido: {
+    cls: 'scene-yeouido',
+    interval: 460,
+    title: {
+      kor: '여의도 한강공원 | 서울세계불꽃축제',
+      eng: 'Yeouido Hangang Park | Seoul International Fireworks'
+    },
+    caption: {
+      kor: '한강 밤하늘과 63빌딩 위로 오색 불꽃이 차례로 피어오릅니다. 다시 보려면 look을 입력하세요.',
+      eng: 'Multi-color fireworks bloom above the Han River and 63 Building. Type look anytime to replay.'
+    },
+    frames: [
+      {
+        art: [
+          '   .         *                    .                *      ',
+          '                        .                      .          ',
+          '       *                                                  ',
+          '                                       .                  ',
+          '                                                          ',
+          '                           ^                              ',
+          '                           |                              ',
+          '                           :                              ',
+          '                           .                              ',
+          '                                                          ',
+          '                                                          ',
+          ...YEOUIDO_BASE_ART,
+          ' ~ ~   ~  ~   ~ ~  ~   ~   :   ~  ~   ~  ~  ~   ~  ~  ~   ',
+          '   ~ ~  ~   ~   ~  ~ ~  ~  .  ~  ~   ~  ~  ~  ~  ~   ~    '
+        ],
+        col: [
+          '   d         w                    d                w      ',
+          '                        d                      d          ',
+          '       d                                                  ',
+          '                                       d                  ',
+          '                                                          ',
+          '                           g                              ',
+          '                           a                              ',
+          '                           a                              ',
+          '                           d                              ',
+          '                                                          ',
+          '                                                          ',
+          ...YEOUIDO_BASE_COL,
+          ' i i   i  i   i i  i   i   a   i  i   i  i  i   i  i  i   ',
+          '   i i  i   i   i  i i  i  d  i  i   i  i  i  i  i   i    '
+        ]
+      },
+      {
+        art: [
+          '   .         *                    .                *      ',
+          '                        \\  |  /                .          ',
+          '       *                 \\ | /                            ',
+          '                       --  *  --       .                  ',
+          '                         / | \\                            ',
+          '                        /  |  \\                           ',
+          '           ^                                              ',
+          '           |                                              ',
+          '           :                                              ',
+          '                                                          ',
+          '                                                          ',
+          ...YEOUIDO_BASE_ART,
+          ' ~ ~   ~  ~   ~ ~  ~  ~  ~ ~ ~  ~  ~  ~  ~  ~   ~  ~  ~   ',
+          '   ~ ~  ~   ~   ~  ~ ~  ~  ~  ~  ~   ~  ~  ~  ~  ~   ~    '
+        ],
+        col: [
+          '   d         w                    d                w      ',
+          '                        a  g  a                d          ',
+          '       d                 g w g                            ',
+          '                       aa  w  aa       d                  ',
+          '                         g w g                            ',
+          '                        a  g  a                           ',
+          '           r                                              ',
+          '           m                                              ',
+          '           r                                              ',
+          '                                                          ',
+          '                                                          ',
+          ...YEOUIDO_BASE_COL,
+          ' i i   i  i   r i  i  a  g a g  a  i  i  i  i   i  i  i   ',
+          '   i i  i   i   i  i i  a  g  a  i   i  i  i  i  i   i    '
+        ]
+      },
+      {
+        art: [
+          '   .                *   .  |  .   *                *      ',
+          '                     \\  \\  |  /  /             .          ',
+          '        \\ | /         .  \\ * /  .                         ',
+          '        - * -       * -- - O - -- *    .                  ',
+          '        / | \\         .  / * \\  .                         ',
+          '                     /  /  |  \\  \\                        ',
+          '                    *   .  |  .   *         ^             ',
+          '                                            |             ',
+          '                                            :             ',
+          '                                                          ',
+          '                                                          ',
+          ...YEOUIDO_BASE_ART,
+          ' ~ ~  ~ ~ ~  ~ ~  ~  ~ ~ ~ ~ ~ ~ ~  ~  ~  ~ ~  ~  ~  ~    ',
+          '   ~ ~  ~   ~   ~  ~ ~  ~  ~  ~  ~   ~  ~  ~  ~  ~   ~    '
+        ],
+        col: [
+          '   d                g   a  g  a   g                w      ',
+          '                     a  g  w  g  a             d          ',
+          '        r m r         a  g w g  a                         ',
+          '        m w m       g aa g w g aa g    d                  ',
+          '        r m r         a  g w g  a                         ',
+          '                     a  g  w  g  a                        ',
+          '                    g   a  g  a   g         c             ',
+          '                                            t             ',
+          '                                            c             ',
+          '                                                          ',
+          '                                                          ',
+          ...YEOUIDO_BASE_COL,
+          ' i i  r m r  i i  a  g a g w g a g  a  i  c c  i  i  i    ',
+          '   i i  r   i   i  i a  g  a  g  i   i  i  c  i  i   i    '
+        ]
+      },
+      {
+        art: [
+          '     *  . | .  *    *   .  |  .   *     .          *      ',
+          '      \\ \\ | / /      \\  \\  |  /  /          \\ | /         ',
+          '     . -  *  - .      .  \\ * /  .         * - * - *       ',
+          '      / / | \\ \\     * -- - O - -- *         / | \\         ',
+          '     *  . | .  *      .  / * \\  .        . /  |  \\ .      ',
+          '                     /  /  |  \\  \\      *     .     *     ',
+          '       .     .      *   .  |  .   *                       ',
+          '                                                          ',
+          '     .    .    .        .  .  .            .     .        ',
+          '                                                          ',
+          '                                                          ',
+          ...YEOUIDO_BASE_ART,
+          ' ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~  ',
+          '  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~   '
+        ],
+        col: [
+          '     r  m r m  r    g   a  g  a   g     d          w      ',
+          '      m r w r m      a  g  w  g  a          c t c         ',
+          '     r m  w  m r      a  g w g  a         t c w c t       ',
+          '      m r w r m     g aa g w g aa g         c t c         ',
+          '     r  m r m  r      a  g w g  a        c t  c  t c      ',
+          '                     a  g  w  g  a      t     c     t     ',
+          '       r     m      g   a  g  a   g                       ',
+          '                                                          ',
+          '     r    m    r        a  g  a            c     t        ',
+          '                                                          ',
+          '                                                          ',
+          ...YEOUIDO_BASE_COL,
+          ' i r m r m r i i a g a g w g a g a i i c t c t c i i i i  ',
+          '  i r i m i r i i a i g i a i g i i i c i t i c i i i i   '
+        ]
+      },
+      {
+        art: [
+          '   .        *      .     \\ | /      .    *  . | .  *      ',
+          '      *  . | .  *        - * -            \\ \\ | / /       ',
+          '       \\ \\ | / /         / | \\           . -  *  - .      ',
+          '      . -  O  - .     .       .           / / | \\ \\       ',
+          '       / / | \\ \\    *           *        *  . | .  *      ',
+          '      :    :    :     .       .           :   :   :       ',
+          '     .     :     .                       .    :    .      ',
+          '     .           .     .  .  .          .           .     ',
+          '                       .     .                            ',
+          '        .     .                            .     .        ',
+          '                                                          ',
+          ...YEOUIDO_BASE_ART,
+          ' ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~  ',
+          '  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~   '
+        ],
+        col: [
+          '   d        w      d     v m v      d    c  t c t  c      ',
+          '      g  a g a  g        m w m            t c w c t       ',
+          '       a g w g a         v m v           c t  w  t c      ',
+          '      g a  w  a g     v       v           t c w c t       ',
+          '       a g w g a    m           m        c  t c t  c      ',
+          '      a    g    a     v       v           t   c   t       ',
+          '     a     a     a                       c    t    c      ',
+          '     d           d     v  m  v          d           d     ',
+          '                       d     d                            ',
+          '        a     g                            c     t        ',
+          '                                                          ',
+          ...YEOUIDO_BASE_COL,
+          ' i g a g a g i i v m v m v m v i i c t c t c t c i i i i  ',
+          '  i a i g i a i i v i m i v i i i c i t i c i i i i i i   '
+        ]
+      },
+      {
+        art: [
+          '      *  . | .  *    *   . | .   *       *  . | .  *      ',
+          '       \\ \\ | / /      \\ \\  |  / /         \\ \\ | / /       ',
+          '      . -  *  - .    .  \\  *  /  .       . -  *  - .      ',
+          '       / / | \\ \\    * -- - O - -- *       / / | \\ \\       ',
+          '      *  . | .  *    .  /  *  \\  .       *  . | .  *      ',
+          '         :   :        / /  |  \\ \\           :   :         ',
+          '        .     .      *   . | .   *         .     .        ',
+          '              \\ | /                                       ',
+          '              - * -             \\ | /                     ',
+          '              / | \\             - * -                     ',
+          '                                / | \\                     ',
+          ...YEOUIDO_BASE_ART,
+          ' ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~  ',
+          '  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~   '
+        ],
+        col: [
+          '      r  m r m  r    g   a g a   g       v  c v c  v      ',
+          '       m r w r m      a g  w  g a         c v w v c       ',
+          '      r m  w  m r    a  g  w  g  a       v c  w  c v      ',
+          '       m r w r m    g aa g w g aa g       c v w v c       ',
+          '      r  m r m  r    a  g  w  g  a       v  c v c  v      ',
+          '         r   m        a g  w  g a           v   c         ',
+          '        r     m      g   a g a   g         c     v        ',
+          '              c t c                                       ',
+          '              t w t             m r m                     ',
+          '              c t c             r w r                     ',
+          '                                m r m                     ',
+          ...YEOUIDO_BASE_COL,
+          ' i r m r c t c a g a g w g a g a m r m v c v c v i i i i  ',
+          '  i r i m i c i a i g i a i g i m i r i v i c i i i i i   '
+        ]
+      }
+    ]
+  },
+
+  lotte: {
+    cls: 'scene-lotte',
+    interval: 540,
+    title: {
+      kor: '잠실 롯데월드타워와 석촌호수',
+      eng: 'Jamsil | Lotte World Tower & Seokchon Lake'
+    },
+    caption: {
+      kor: '123층 롯데월드타워 첨탑 불빛과 매직아일랜드 성이 석촌호수 위로 반짝입니다. 다시 보려면 look을 입력하세요.',
+      eng: 'Lotte World Tower\'s 123-floor spire and Magic Island Castle shimmer over Seokchon Lake. Type look to replay.'
+    },
+    frames: [0, 1, 2, 3].map(f => {
+      const beaconChar = f % 2 === 0 ? '*' : '+';
+      const beaconCol = f % 2 === 0 ? 'x' : 'g';
+      const starA = f % 2 === 0 ? '*' : '.';
+      const starB = f % 2 === 1 ? '*' : '.';
+      const win1 = f % 2 === 0 ? '::' : '==';
+      const win2 = f % 2 === 1 ? '::' : '[]';
+      const obs = f % 2 === 0 ? '===' : ':::';
+      const r1 = f % 2 === 0
+        ? '  ~  === ~  ===  ~   ~    ~    ~   ~  ~~~~=====~~~~   ~   '
+        : ' ~  ===  ~ ===   ~   ~   ~    ~   ~  ~~~~=====~~~~   ~ ~  ';
+      const r1Col = f % 2 === 0
+        ? '  i  vvv i  bbb  i   i    i    i   i  ccccgggggcccc   i   '
+        : ' i  vvv  i bbb   i   i   i    i   i  ccccgggggcccc   i i  ';
+      const r2 = f % 2 === 0
+        ? ' ~ ~  ==  ~  == ~  ~    ~   ~   ~   ~   ~~~===~~~   ~   ~ '
+        : '  ~ ~ ==  ~ ==  ~  ~   ~    ~   ~   ~  ~~~===~~~    ~  ~  ';
+      const r2Col = f % 2 === 0
+        ? ' i i  vv  i  bb i  i    i   i   i   i   cccaaaccc   i   i '
+        : '  i i vv  i bb  i  i   i    i   i   i  cccaaaccc    i  i  ';
+      return {
+        art: [
+          '                                          ' + beaconChar + '               ',
+          '     ' + starA + '          ' + starB + '                        / \\         ' + starA + '    ',
+          '                                        /| |\\             ',
+          '                ' + starA + '                       |' + obs + '|             ',
+          '   ' + starB + '                                    |:::|        ' + starB + '    ',
+          '                                       /|/|/|\\            ',
+          '         /\\                            |\\|\\|\\|            ',
+          '  /\\    /  \\    /\\                     |:::::|            ',
+          ' /  \\  | ' + win1 + ' |  /  \\                   /|/|/|/|\\           ',
+          ' |' + win2 + '|  | /\\ |  |' + win2 + '|                   |\\|\\|\\|\\|           ',
+          '_|::|__|/  \\|__|::|_                  |:::::::|           ',
+          '|  []  | == |  []  |            ___  /|/|/|/|/|\\  ___     ',
+          '|  []  | || |  []  |           |:::| |\\|\\|\\|\\|\\| |:::|    ',
+          '|______|_||_|______|          _|:::|_|:::::::::|_|:::|_   ',
+          '==(o)==(o)==(o)==(o)=========(o)===(o)=========(o)===(o)==',
+          r1,
+          r2,
+          '   ~   ~  ~   ~  ~   ~   ~   ~   ~   ~   ~~=~~    ~  ~    '
+        ],
+        col: [
+          '                                          ' + beaconCol + '               ',
+          '     w          g                        c c         w    ',
+          '                                        bcgcb             ',
+          '                w                       bgggb             ',
+          '   w                                    baaab        g    ',
+          '                                       bcbcbcb            ',
+          '         vv                            bcccccb            ',
+          '  bb    v  v    bb                     bgggggb            ',
+          ' b  b  v gg v  b  b                   bcbcbcbcb           ',
+          ' bggb  v mm v  bggb                   bccbccbcb           ',
+          'sbaabsbvm  mvbvbaabs                  baaaaaaab           ',
+          's  gg  v aa v  gg  s            sss  bcbcbcbcbcb  sss     ',
+          's  aa  v bb v  aa  s           sbbbs bccbccbcccb sbbbs    ',
+          'ssssssssvbbvssssssss          ssbbbssbgggggggggbssbbbss   ',
+          'ttmmmttrrrttmmmttrrrsssssssssmmmtttmmmsssssssssmmmtttmmmss',
+          r1Col,
+          r2Col,
+          '   i   i  i   i  i   i   i   i   i   i   ccgcc    i  i    '
+        ]
+      };
+    })
+  },
+
+  naksan: {
+    cls: 'scene-naksan',
+    interval: 580,
+    title: {
+      kor: '낙산공원 한양도성 성곽길 | 달빛 아래 두 실루엣',
+      eng: 'Naksan Park Fortress Wall | Moonlit Silhouettes'
+    },
+    caption: {
+      kor: '보랏빛 긴 땋은 머리의 루미 실루엣과 푸른 그림자, 성곽 위 호랑이와 갓 쓴 까치가 서울 야경을 내려다보며 마주 섭니다. 다시 보려면 look을 입력하세요.',
+      eng: 'Beneath the moonlit Seoul fortress wall, Rumi\'s violet-braided silhouette meets her shadowed counterpart beside a blue tiger and a tiny gat-wearing magpie overlooking the city lights. Type look to replay.'
+    },
+    frames: [0, 1, 2, 3].map(f => {
+      const wave1 = f % 2 === 0
+        ? ' ~ * ~    ~ * ~            (   )      ~ * ~    ~ * ~      '
+        : '  ~ * ~    ~ * ~           (   )       ~ * ~    ~ * ~     ';
+      const wave1Col = f % 2 === 0
+        ? ' c g c    g c g            g   g      g c g    c g c      '
+        : '  c g c    g c g           g   g       g c g    c g c     ';
+      const wave2 = f % 2 === 0
+        ? '     ~ * ~    ~ * ~         `-\'   ~ * ~    ~ * ~          '
+        : '    ~ * ~    ~ * ~          `-\'    ~ * ~    ~ * ~         ';
+      const wave2Col = f % 2 === 0
+        ? '     g c g    c g c         ggg   c g c    g c g          '
+        : '    g c g    c g c          ggg    c g c    g c g         ';
+      const sparkA = f % 2 === 0 ? '*' : '+';
+      const sparkB = f % 2 === 1 ? '*' : '+';
+      const tigerEye = f === 2 ? '-.-' : 'o.o';
+      const city1 = f % 2 === 0
+        ? '  .  :   *  .   :  *   .  |  .  *  :   .  *  :  .   *   . '
+        : '  *  .   :  *   .  :   *  |  *  .  :   *  .  :  *   .   * ';
+      const city2 = f % 2 === 0
+        ? ' : * . : . * : . : * . : /|\\ . * : . * : . * : . : * . :  '
+        : ' . : * . * : . * : . * : /|\\ * . : * . : * . : * : . * :  ';
+      return {
+        art: [
+          '  .     *      .            .-.         *       .    *    ',
+          wave1,
+          wave2,
+          '                                                          ',
+          '           .-.                       .-.                  ',
+          '      ((( ( o )  ' + sparkA + '                 ( o )                  ',
+          '     )))  / | \\    ' + sparkB + '   .     ' + sparkA + '     / | \\      /\\ /\\       ',
+          '    (((  /  |  \\     .   ' + sparkB + '        /  |  \\    ( ' + tigerEye + ' )  _=_ ',
+          '     )))    |   \\                 |  |  |     > ^ <  (^o>)',
+          '    (((     |      ' + sparkA + '     ' + sparkB + '        |  |  |     /   \\  /| |\\',
+          '     )))   / \\                    | / \\ |    (_/ \\_)  / \\ ',
+          '    ~~~   /   \\                   |/   \\|                 ',
+          ' [===] [===] [===] [===] [===] [===] [===] [===] [===]    ',
+          ' |___|_|___|_|___|_|___|_|___|_|___|_|___|_|___|_|___|    ',
+          ' |===|===|===|===|===|===|===|===|===|===|===|===|===|    ',
+          city1,
+          city2,
+          ' * . : * . : * . : * . : /|\\ : * . : * . : * . : * . : *  '
+        ],
+        col: [
+          '  d     w      d            ggg         w       d    w    ',
+          wave1Col,
+          wave2Col,
+          '                                                          ',
+          '           vvv                       bbb                  ',
+          '      vvv v w v  c                 b w b                  ',
+          '     mmm  v v v    v   c     c     b b b      cc cc       ',
+          '    vvv  c  v  v     v   c        b  i  b    c gcg c  sss ',
+          '     mmm    v   c                 b  i  b     c w c  swgss',
+          '    vvv     v      v     c        b  i  b     c   c  sd ds',
+          '     mmm   v v                    b i i b    ccc ccc  s s ',
+          '    vvv   v   v                   bi   ib                 ',
+          ' sssssssssssssssssssssssssssssssssssssssssssssssssssss    ',
+          ' sdddssdsssdsdsssdsdsssdsdsssdsdsssdsdsssdsdsssdsdssss    ',
+          ' dsssdsssdsssdsssdsssdsssdsssdsssdsssdsssdsssdsssdsssd    ',
+          '  a  g   c  a   g  r   a  r  a  g  c   a  g  r  a   c   g ',
+          ' g a c g r a c g a c g a rrr a c g a r g a c g a g a c g  ',
+          ' a c g r a c g a c g a c sss g a c g a r g a c g a r g a  '
+        ]
+      };
+    })
+  }
+};
+
+function getLandmark(node) {
+  let n = node;
+  while (n && n !== root && n.parent !== homeNode) n = n.parent;
+  return (n && n.parent === homeNode && PLACES.includes(n.name)) ? n.name : null;
+}
+
+function playAsciiScene(eggId, opts) {
+  const scene = EASTER_EGGS[eggId];
+  if (!scene) return;
+  stopActiveScene();
+  const isNew = !foundEggs[eggId];
+  foundEggs[eggId] = true;
+  updateSidebar();
+  if (isNew && foundClues.indexOf(false) !== -1) setNabiMood('egg');
+
+  const wrap = document.createElement('div');
+  wrap.className = 'ascii-scene ' + scene.cls;
+  wrap.dataset.eggId = eggId;
+
+  const header = document.createElement('div');
+  header.className = 'ascii-header';
+  const titleSpan = document.createElement('span');
+  titleSpan.className = 'ascii-title';
+  titleSpan.textContent = scene.title[lang];
+  const badge = document.createElement('span');
+  badge.className = 'ascii-badge';
+  const eggTotal = Object.values(foundEggs).filter(Boolean).length;
+  badge.dataset.eggTotal = String(eggTotal);
+  badge.textContent = (lang === 'kor' ? '이스터에그 ' : 'Easter Egg ') + eggTotal + ' / 3';
+  header.appendChild(titleSpan);
+  header.appendChild(badge);
+
+  const pre = document.createElement('pre');
+  pre.className = 'ascii-art';
+
+  const cap = document.createElement('div');
+  cap.className = 'ascii-caption';
+  cap.textContent = scene.caption[lang];
+
+  wrap.appendChild(header);
+  wrap.appendChild(pre);
+  wrap.appendChild(cap);
+  outputEl.appendChild(wrap);
+
+  const frames = scene.frames;
+  const fixedFrame = opts && typeof opts.frame === 'number' ? Math.max(0, Math.min(frames.length - 1, opts.frame)) : null;
+
+  if (fixedFrame !== null) {
+    pre.innerHTML = renderColoredArt(frames[fixedFrame].art, frames[fixedFrame].col);
+    outputWrap.scrollTop = outputWrap.scrollHeight;
+    return;
+  }
+
+  let idx = 0;
+  let loops = 0;
+  const maxLoops = frames.length >= 6 ? 1 : 2;
+  pre.innerHTML = renderColoredArt(frames[0].art, frames[0].col);
+  outputWrap.scrollTop = outputWrap.scrollHeight;
+
+  activeSceneTimer = setInterval(() => {
+    idx++;
+    if (idx >= frames.length) {
+      loops++;
+      if (loops >= maxLoops) {
+        stopActiveScene();
+        return;
+      }
+      idx = 0;
+    }
+    pre.innerHTML = renderColoredArt(frames[idx].art, frames[idx].col);
+  }, scene.interval);
+}
 
 function setLang(l) {
   lang = (l === 'eng' || l === 'en') ? 'eng' : 'kor';
@@ -923,6 +1577,23 @@ function setLang(l) {
   updateSidebar();
   const wb = document.getElementById('welcome-block');
   if (wb) wb.innerHTML = buildWelcomeHtml();
+  document.querySelectorAll('.ascii-scene[data-egg-id]').forEach(el => {
+    const sc = EASTER_EGGS[el.dataset.eggId];
+    if (!sc) return;
+    const tEl = el.querySelector('.ascii-title');
+    const cEl = el.querySelector('.ascii-caption');
+    const bEl = el.querySelector('.ascii-badge');
+    if (tEl) tEl.textContent = sc.title[lang];
+    if (cEl) cEl.textContent = sc.caption[lang];
+    if (bEl && bEl.dataset.eggTotal) {
+      bEl.textContent = (lang === 'kor' ? '이스터에그 ' : 'Easter Egg ') + bEl.dataset.eggTotal + ' / 3';
+    }
+  });
+  if (nabiMoodTimer) {
+    clearTimeout(nabiMoodTimer);
+    nabiMoodTimer = null;
+    setNabiMood('normal');
+  }
 }
 function toggleSidebar() {
   document.getElementById('sidebar').classList.toggle('collapsed');
@@ -949,6 +1620,15 @@ function setNabiMood(mood) {
       el.style.color = '#f0b64c';
       updateHintText();
     }, 3500);
+  } else if (mood === 'egg') {
+    el.textContent = NABI_EXCITED;
+    el.style.color = '#c084fc';
+    hint.textContent = L[lang].nabiEgg;
+    nabiMoodTimer = setTimeout(() => {
+      el.textContent = NABI_NORMAL;
+      el.style.color = '#f0b64c';
+      updateHintText();
+    }, 4200);
   } else if (mood === 'treasure') {
     el.textContent = NABI_TREASURE;
     el.style.color = '#ffd43b';
@@ -986,6 +1666,18 @@ function updateSidebar() {
     li.textContent = label;
     if (foundClues[i]) li.classList.add('found');
     cl.appendChild(li);
+  });
+
+  document.getElementById('lbl-eggs').textContent = L[lang].eggsTitle;
+  const eggFoundCount = Object.values(foundEggs).filter(Boolean).length;
+  document.getElementById('egg-count').textContent = eggFoundCount + ' / 3';
+  const ep = document.getElementById('egg-pills');
+  ep.innerHTML = '';
+  ['yeouido', 'lotte', 'naksan'].forEach(id => {
+    const sp = document.createElement('span');
+    sp.className = 'egg-pill' + (foundEggs[id] ? ' found' : '');
+    sp.textContent = (foundEggs[id] ? '★ ' : '○ ') + L[lang].eggLabels[id];
+    ep.appendChild(sp);
   });
 }
 
@@ -1293,12 +1985,45 @@ function fmtLong(e) {
 const cmdHandlers = {
   cd(args) {
     const t = args[0];
+    const beforeLm = getLandmark(cwd);
     if (!t || t === '~') { prevCwd = cwd; cwd = homeNode; updatePrompt(); return; }
-    if (t === '-') { const o = cwd; cwd = prevCwd; prevCwd = o; updatePrompt(); return; }
+    if (t === '-') {
+      const o = cwd; cwd = prevCwd; prevCwd = o; updatePrompt();
+      const lm = getLandmark(cwd);
+      const egg = lm && LANDMARK_TO_EGG[lm];
+      if (egg && (lm !== beforeLm || !foundEggs[egg])) playAsciiScene(egg);
+      return;
+    }
     const n = resolve(t);
     if (!n) return 'bash: cd: ' + t + ': No such file or directory';
     if (n.type !== 'dir') return 'bash: cd: ' + t + ': Not a directory';
     prevCwd = cwd; cwd = n; updatePrompt();
+    const afterLm = getLandmark(cwd);
+    const eggId = afterLm && LANDMARK_TO_EGG[afterLm];
+    if (eggId && (afterLm !== beforeLm || !foundEggs[eggId])) {
+      playAsciiScene(eggId);
+    }
+  },
+  look(args, parsed) {
+    const lm = getLandmark(cwd);
+    const eggId = lm && LANDMARK_TO_EGG[lm];
+    if (eggId) {
+      if (parsed && parsed.redirect) {
+        const sc = EASTER_EGGS[eggId];
+        const last = sc.frames[sc.frames.length - 1];
+        return sc.title[lang] + '\n' + last.art.join('\n') + '\n' + sc.caption[lang] + '\n';
+      }
+      playAsciiScene(eggId);
+      return;
+    }
+    const desc = (lm && LANDMARK_VIEWS[lang][lm]) || LANDMARK_VIEWS[lang]._home;
+    const eggCount = Object.values(foundEggs).filter(Boolean).length;
+    const tip = eggCount < 3
+      ? '\n' + (lang === 'kor'
+        ? '[힌트] yeouido, jamsil(또는 lotteTower), naksanPark에 들어가면 특별한 색상 ASCII 야경 이스터에그가 나타납니다.'
+        : '[Tip] Visit yeouido, jamsil (or lotteTower), or naksanPark to trigger animated color ASCII night scenes.')
+      : '';
+    return desc + tip;
   },
   pwd() { return getPath(cwd); },
   ls(args) {
@@ -1577,7 +2302,7 @@ const cmdHandlers = {
   more(args) { if (!args.length) return 'Missing filename'; openLess(args[0]); },
   nano(args) { openNano(args[0] || ''); },
   vi(args) { openNano(args[0] || ''); },
-  clear() { outputEl.innerHTML = ''; },
+  clear() { stopActiveScene(); outputEl.innerHTML = ''; },
   whoami() { return 'explorer'; },
   history() { return history.map((h, i) => String(i + 1).padStart(4) + '  ' + h).join('\n'); },
   reset() { resetGame(); },
@@ -1588,7 +2313,8 @@ const cmdHandlers = {
         '<span class="clue-text">━━━ ' + (k ? '서울 유닉스 보물찾기 명령어' : 'Seoul Unix Treasure Hunt Commands') + ' ━━━</span>\n\n' +
         '<span class="dir">' + (k ? '탐색' : 'Nav') + ':</span>      cd [path]        ' + (k ? '디렉터리 이동 (.., ~, - 지원)' : 'Change directory (.., ~, -)') + '\n' +
         '            pwd              ' + (k ? '현재 위치 출력' : 'Print working directory') + '\n' +
-        '            ls [-laS] [path] ' + (k ? '파일 목록과 크기 보기' : 'List files and byte sizes') + '\n\n' +
+        '            ls [-laS] [path] ' + (k ? '파일 목록과 크기 보기' : 'List files and byte sizes') + '\n' +
+        '            look             ' + (k ? '현재 서울 명소 풍경과 이스터에그 보기' : 'View current landmark & Easter egg scene') + '\n\n' +
         '<span class="dir">' + (k ? '파일' : 'File') + ':</span>      cat [file]       ' + (k ? '파일 내용 전체 출력' : 'Print file contents') + '\n' +
         '            head/tail file   ' + (k ? '앞/뒷부분 출력 (-n N)' : 'First/last lines (-n N)') + '\n' +
         '            less [file]      ' + (k ? '페이저로 보기' : 'View in pager') + '\n' +
@@ -1627,6 +2353,7 @@ const cmdHandlers = {
         nano: 'NANO(1)\n\n    nano [file]\n    텍스트 편집기를 엽니다. Ctrl+S 저장, Ctrl+X 저장 후 종료',
         mkdir: 'MKDIR(1)\n\n    mkdir [-p] name\n    새 디렉터리를 만듭니다.',
         touch: 'TOUCH(1)\n\n    touch file\n    빈 파일을 만듭니다.',
+        look: 'LOOK(1)\n\n    look\n    현재 머무는 서울 명소의 풍경을 봅니다. yeouido, jamsil, lotteTower, naksanPark에서는 색상 ASCII 애니메이션이 재생됩니다.',
         echo: 'ECHO(1)\n\n    echo text\n    echo 1394 > key.txt 처럼 리다이렉션과 함께 파일에 기록할 수 있습니다.'
       },
       eng: {
@@ -1646,6 +2373,7 @@ const cmdHandlers = {
         nano: 'NANO(1)\n\n    nano [file]\n    Open plain-text editor (Ctrl+S save, Ctrl+X save and exit).',
         mkdir: 'MKDIR(1)\n\n    mkdir [-p] name\n    Create a new directory.',
         touch: 'TOUCH(1)\n\n    touch file\n    Create an empty file.',
+        look: 'LOOK(1)\n\n    look\n    Inspect the current Seoul landmark. Plays color ASCII animations in yeouido, jamsil, lotteTower, and naksanPark.',
         echo: 'ECHO(1)\n\n    echo text\n    Print text, or redirect to a file (e.g., echo 1394 > key.txt).'
       }
     };
@@ -1836,9 +2564,10 @@ cmdInput.addEventListener('keydown', function(e) {
     else { histIdx = history.length; this.value = ''; }
     return;
   }
-  if (e.key.toLowerCase() === 'l' && e.ctrlKey) { e.preventDefault(); outputEl.innerHTML = ''; return; }
+  if (e.key.toLowerCase() === 'l' && e.ctrlKey) { e.preventDefault(); stopActiveScene(); outputEl.innerHTML = ''; return; }
   if (e.key.toLowerCase() === 'c' && e.ctrlKey) {
     e.preventDefault();
+    stopActiveScene();
     printHTML('<span class="prompt-echo">' + esc(promptEl.textContent) + '</span>' + esc(this.value) + '^C');
     this.value = '';
     return;
@@ -1867,8 +2596,8 @@ function buildWelcomeHtml() {
       ? '환영합니다! 도시 지도 제작자 서윤이 서울 명소 33곳에 남긴 13개의 현장 메모를 따라 황금 지도함을 찾아보세요.'
       : 'Welcome! Follow cartographer Seoyun\'s 13 field notes across 33 Seoul landmarks to unlock the Golden Map Box.') + '\n\n' +
     (k ? '시작하려면 ' : 'To start, type ') + '<span class="exec">cat Clue01_G.txt</span>' + (k ? ' 를 입력하세요.' : '') + '\n' +
-    '<span class="system">' + (k ? '도움말: help  |  명령어 설명: man [명령어]  |  처음부터 다시: reset' : 'Help: help  |  Manual: man [cmd]  |  Restart: reset') + '</span>\n' +
-    '<span class="system">' + (k ? '→ 오른쪽 패널에서 길잡이 고양이 나비가 단계별 힌트와 암호 진행 상황을 알려줍니다.' : '→ Nabi the rooftop cat tracks your cipher progress and hints in the right panel.') + '</span>\n'
+    '<span class="system">' + (k ? '도움말: help  |  명령어 설명: man [명령어]  |  명소 풍경: look  |  처음부터 다시: reset' : 'Help: help  |  Manual: man [cmd]  |  Landmark view: look  |  Restart: reset') + '</span>\n' +
+    '<span class="system">' + (k ? '→ 오른쪽 패널에서 나비의 힌트, 암호 진행률, 숨은 서울 야경 이스터에그를 확인하세요.' : '→ Check Nabi\'s hints, cipher progress, and hidden Seoul night Easter eggs in the right panel.') + '</span>\n'
   );
 }
 
@@ -1881,10 +2610,14 @@ function showWelcome() {
 }
 
 function resetGame() {
+  stopActiveScene();
   clearTimeout(perl11Timer);
   clearTimeout(nabiMoodTimer);
   outputEl.innerHTML = '';
   foundClues.fill(false);
+  foundEggs.yeouido = false;
+  foundEggs.lotte = false;
+  foundEggs.naksan = false;
   history.length = 0;
   histIdx = -1;
   dismissCelebration();
@@ -1899,10 +2632,13 @@ function resetGame() {
 // Expose deterministic test API
 window.__seoulHunt = {
   run: runCmd,
+  triggerScene: (id, frame) => playAsciiScene(id, typeof frame === 'number' ? { frame } : undefined),
   getState: () => ({
     cwd: getPath(cwd),
     found: [...foundClues],
     count: foundClues.filter(Boolean).length,
+    eggs: { ...foundEggs },
+    eggCount: Object.values(foundEggs).filter(Boolean).length,
     lang,
     dirCount: (() => {
       let c = 0;
