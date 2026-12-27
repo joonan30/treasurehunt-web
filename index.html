@@ -553,7 +553,7 @@ const LONG_DIRS = [
   'atSunriseLookWhereTheFirstRayMeetsTheHanRiverSkyline'
 ];
 const DIRS2 = [...DIRS1, ...LONG_DIRS];
-const CMDS = ['cat','cd','clear','cp','echo','grep','gunzip','head','help','history','less','look','ls','man','mkdir','more','mv','nano','perl','pwd','reset','rm','tail','touch','vi','wc','whoami'];
+const CMDS = ['cat','cd','clear','cp','echo','grep','gunzip','head','help','history','less','look','ls','man','mkdir','more','mv','nano','pwd','python','python3','reset','rm','tail','touch','vi','wc','whoami'];
 
 const L = {
   kor: {
@@ -574,7 +574,7 @@ const L = {
       '03: 광화문 압축해제 (A)',
       '04: 인사동 한지 골목 (N)',
       '05: 한강공원 절대경로 (G)',
-      '06: 반포대교 Perl > (J)',
+      '06: 반포대교 Python > (J)',
       '07: 북촌 한옥마을 (A)',
       '08: 서울숲 Tab 완성 (N)',
       '09: 청계천 Tab 연습 (G)',
@@ -595,7 +595,7 @@ const L = {
       '<span class="cmd">gunzip</span> <span class="desc">파일.gz: 압축 해제</span>\n' +
       '<span class="cmd">grep</span> <span class="desc">패턴 파일: 문자열 검색</span>\n' +
       '<span class="cmd">tail</span> <span class="desc">파일: 마지막 줄 보기</span>\n' +
-      '<span class="cmd">perl</span> <span class="desc">파일.pl: 스크립트 실행</span>\n' +
+      '<span class="cmd">python</span> <span class="desc">파일.py: 스크립트 실행</span>\n' +
       '<span class="cmd">nano</span> <span class="desc">파일: 텍스트 편집기</span>\n' +
       '<span class="cmd">look</span><span class="desc">: 현재 명소 풍경 보기</span>',
     celebTitle: '축하합니다!\n광장시장 보물함을 열었습니다!',
@@ -607,15 +607,15 @@ const L = {
       "광화문(gwanghwamun) 북쪽 2걸음,\n서쪽 4걸음으로 가서\ngunzip으로 압축을 풀어 보세요.",
       "인사동(insadong) 남쪽 5걸음,\n서쪽 1걸음에서 ls -la 또는 ls -lS로\n진짜 한지 단서를 찾아보세요!",
       "단서에 적힌 절대 경로를 복사해\ncd 한 줄로 hangangPark까지\n바로 이동해 보세요!",
-      "반포대교(banpoBridge) 동쪽 1걸음,\n남쪽 1걸음에서 'perl Clue06.pl > Clue06_J.txt'로\n분수 출력을 파일에 저장하세요!",
+      "반포대교(banpoBridge) 동쪽 1걸음,\n남쪽 1걸음에서 'python Clue06.py > Clue06_J.txt'로\n분수 출력을 파일에 저장하세요!",
       "Clue06_J.txt를 ~/toteBag에 복사하고\n북촌(bukchon) 북쪽 5걸음,\n서쪽 1걸음으로 이동하세요!",
       "서울숲(seoulForest)의 긴 은행나무 길은\n앞 몇 글자만 치고 Tab 키를 누르면\n자동으로 완성됩니다!",
       "청계천(cheonggye)의 긴 물소리 길도\nTab 키로 가볍게 지나가 보세요!",
       "롯데타워(lotteTower) 서쪽 5걸음 뒤\n일출 스카이라인 길까지\nTab 키로 한 번에 이동해 보세요!",
-      "홍대(hongdae) 북쪽 1걸음, 동쪽 4걸음에서\nfalseClue11.txt를 rm으로 지우고\nperl realClue11.pl을 다시 실행하세요!",
+      "홍대(hongdae) 북쪽 1걸음, 동쪽 4걸음에서\nfalseClue11.txt를 rm으로 지우고\npython realClue11.py를 다시 실행하세요!",
       "북한산(bukhansan) 남쪽 2걸음, 서쪽 4걸음에서\ngranite.txt를 ~/toteBag/Clue12_5.txt로\nmv 이동해 보세요!",
       "성수동(seongsu) 남쪽 3걸음, 동쪽 1걸음에서\n'tail Clue13_W.txt'로 빈 줄 아래\n숨은 끝부분을 확인하세요!",
-      "toteBag의 13글자 암호(GWANGJANG 5N 5W)가 가리키는 곳으로 이동해\ngrep haechi로 숫자를 찾고 key.txt에 저장한 뒤\nperl openLock.pl을 실행하세요!"
+      "toteBag의 13글자 암호(GWANGJANG 5N 5W)가 가리키는 곳으로 이동해\ngrep haechi로 숫자를 찾고 key.txt에 저장한 뒤\npython openLock.py를 실행하세요!"
     ],
     nabiExcited: '야옹! 서울 단서를 하나 찾았습니다.\n다음 명소로 출발해 볼까요?',
     nabiEgg: '야옹! 숨겨진 서울 야경 이스터에그를\n발견했습니다! look으로 다시 볼 수 있습니다.',
@@ -639,7 +639,7 @@ const L = {
       '03: Gwanghwamun .gz (A)',
       '04: Insadong 1 of 101 (N)',
       '05: Hangang Jump (G)',
-      '06: Banpo Perl > (J)',
+      '06: Banpo Python > (J)',
       '07: Bukchon Hanok (A)',
       '08: Seoul Forest Tab (N)',
       '09: Cheonggye Tab (G)',
@@ -660,7 +660,7 @@ const L = {
       '<span class="cmd">gunzip</span> <span class="desc">file.gz — decompress</span>\n' +
       '<span class="cmd">grep</span> <span class="desc">pattern file — search text</span>\n' +
       '<span class="cmd">tail</span> <span class="desc">file — view last lines</span>\n' +
-      '<span class="cmd">perl</span> <span class="desc">file.pl — run script</span>\n' +
+      '<span class="cmd">python</span> <span class="desc">file.py — run script</span>\n' +
       '<span class="cmd">nano</span> <span class="desc">file — text editor</span>\n' +
       '<span class="cmd">look</span> <span class="desc">— view landmark scene</span>',
     celebTitle: 'Congratulations!\nGwangjang Treasure Unlocked!',
@@ -672,15 +672,15 @@ const L = {
       "Visit gwanghwamun/northTwoSteps/westFourSteps\nand decompress the clue with gunzip.",
       "At insadong/southFiveSteps/westOneStep,\nrun 'ls -la' or 'ls -lS' to find\nthe lone non-empty hanji sheet!",
       "Copy the absolute path from the clue\nand jump straight to hangangPark with cd!",
-      "At banpoBridge/eastOneStep/southOneStep,\nrun 'perl Clue06.pl > Clue06_J.txt'\nto capture the fountain output!",
+      "At banpoBridge/eastOneStep/southOneStep,\nrun 'python Clue06.py > Clue06_J.txt'\nto capture the fountain output!",
       "Copy Clue06_J.txt into ~/toteBag,\nthen head to bukchon/northFiveSteps/westOneStep!",
       "Inside seoulForest, type a few letters\nof the long ginkgo path and press Tab!",
       "Keep riding Tab along the long\nCheonggyecheon stream directory!",
       "One last Tab sprint to Lotte World Tower's\nsunrise skyline overlook!",
-      "At hongdae/northOneStep/eastFourSteps,\nrun 'rm falseClue11.txt' then 'perl realClue11.pl'!",
+      "At hongdae/northOneStep/eastFourSteps,\nrun 'rm falseClue11.txt' then 'python realClue11.py'!",
       "At bukhansan/southTwoSteps/westFourSteps,\nuse mv to move granite.txt into ~/toteBag/Clue12_5.txt!",
       "At seongsu/southThreeSteps/eastOneStep,\nuse 'tail Clue13_W.txt' to read the bottom!",
-      "Follow the 13-character cipher (GWANGJANG 5N 5W),\ngrep haechi, save the number in key.txt,\nand run 'perl openLock.pl'!"
+      "Follow the 13-character cipher (GWANGJANG 5N 5W),\ngrep haechi, save the number in key.txt,\nand run 'python openLock.py'!"
     ],
     nabiExcited: 'Meow! Clue recorded.\nReady for the next Seoul landmark!',
     nabiEgg: 'Meow! Hidden Seoul night Easter egg found!\nType look anytime to replay it.',
@@ -737,12 +737,12 @@ const T = {
 
     CLUE05:
       "노을이 물든 한강공원 강변 벤치 아래에서 다섯 번째 단서를 발견했다! 먼저 Clue05_G.txt를 ~/toteBag에 복사해 두자.\n\n" +
-      "강 상류 쪽 반포대교(banpoBridge)에서는 곧 달빛무지개분수 야간 공연이 시작된다. 동쪽으로 한 걸음(eastOneStep), 남쪽으로 한 걸음(southOneStep) 이동하면 분수 제어 스크립트 Clue06.pl이 기다리고 있다.\n" +
-      "perl Clue06.pl 명령으로 스크립트를 실행해 물줄기 속에 숨은 메시지를 꺼내 보자.\n",
+      "강 상류 쪽 반포대교(banpoBridge)에서는 곧 달빛무지개분수 야간 공연이 시작된다. 동쪽으로 한 걸음(eastOneStep), 남쪽으로 한 걸음(southOneStep) 이동하면 분수 제어 파이썬 스크립트 Clue06.py가 기다리고 있다.\n" +
+      "python Clue06.py 명령으로 스크립트를 실행해 물줄기 속에 숨은 메시지를 꺼내 보자.\n",
 
     CLUE06_OUT:
       "반포대교 달빛무지개분수가 밤하늘에 선명한 안내 문구를 띄웠다! 하지만 화면에 잠시 뜬 표준 출력(STDOUT)은 파일로 받아 두지 않으면 물보라처럼 사라져 버린다.\n" +
-      "'perl Clue06.pl > Clue06_J.txt' 명령으로 출력 결과를 리다이렉션(>)하여 Clue06_J.txt 파일에 저장한 뒤 ~/toteBag에 복사하자.\n\n" +
+      "'python Clue06.py > Clue06_J.txt' 명령으로 출력 결과를 리다이렉션(>)하여 Clue06_J.txt 파일에 저장한 뒤 ~/toteBag에 복사하자.\n\n" +
       "기록을 마쳤다면 강북의 고즈넉한 기와지붕이 이어진 북촌 한옥마을(bukchon)로 가자. 북쪽으로 다섯 걸음(northFiveSteps), 서쪽으로 한 걸음(westOneStep)이다.\n",
 
     CLUE07:
@@ -765,16 +765,16 @@ const T = {
       "활기찬 거리 예술의 동네 홍대(hongdae)로 가서 북쪽으로 한 걸음(northOneStep), 동쪽으로 네 걸음(eastFourSteps) 이동하자.\n",
 
     FALSE11:
-      "날짜가 지난 인디 공연 전단지일 뿐이다! 단서는 여기에 없다. 옆에 있는 realClue11.pl을 perl로 실행해 보자.\n",
+      "날짜가 지난 인디 공연 전단지일 뿐이다! 단서는 여기에 없다. 옆에 있는 realClue11.py를 python으로 실행해 보자.\n",
 
-    PERL11_RM:
+    PY11_RM:
       "게시판 앞에 낡은 전단지(falseClue11.txt)가 길을 막고 있다.\n" +
-      "'rm falseClue11.txt'로 전단지를 제거한 뒤 'perl realClue11.pl'을 다시 실행해 보자.\n",
+      "'rm falseClue11.txt'로 전단지를 제거한 뒤 'python realClue11.py'를 다시 실행해 보자.\n",
 
-    PERL11_DEL1:
+    PY11_DEL1:
       "잠깐, falseClue11.txt를 지워 버렸군요! 어서 휴지통을 열어 방금 지운 파일을 복구해 보세요!\n",
 
-    PERL11_DEL2:
+    PY11_DEL2:
       "농담입니다! 유닉스의 rm 명령에는 휴지통도 실행 취소도 없습니다. 삭제하는 순간 파일은 영구히 사라지므로 중요한 폴더에서 rm (특히 rm -rf)을 쓸 때는 반드시 경로를 두 번 확인해야 합니다.\n" +
       "진짜 열한 번째 단서 Clue11_N.txt는 이미 ~/toteBag 안에 안전하게 넣어 두었습니다. 'cd ~/toteBag'으로 이동해 읽어 보세요!\n",
 
@@ -798,7 +798,7 @@ const T = {
     XMARKS:
       "광장시장 고소한 빈대떡 골목 끝, 오래된 자개 장식 나무 상자를 발견했다!\n" +
       "상자 앞 황동 번호 자물쇠에는 이렇게 새겨져 있다: '해치가 열쇠 번호를 알고 있다.'\n" +
-      "이 892줄짜리 시장 장부에서 grep으로 'haechi'를 검색하고 (grep haechi xMarksTheSpot.txt), 찾아낸 숫자를 key.txt 파일에 적은 뒤 (nano key.txt 또는 echo 숫자 > key.txt), 'perl openLock.pl'을 실행하자.\n",
+      "이 892줄짜리 시장 장부에서 grep으로 'haechi'를 검색하고 (grep haechi xMarksTheSpot.txt), 찾아낸 숫자를 key.txt 파일에 적은 뒤 (nano key.txt 또는 echo 숫자 > key.txt), 'python openLock.py'를 실행하자.\n",
 
     LOCK_OK:
       "철컥! 해치 문양의 황동 자물쇠가 경쾌하게 열리며 openTheBox.txt가 나타났다.\n" +
@@ -810,32 +810,29 @@ const T = {
     LOCK_NOKEY:
       "key.txt 파일이 비어 있다. 먼저 열쇠 번호를 key.txt에 저장해 보자.\n",
 
-    PERL_CLUE06:
-      "#!/usr/bin/env perl\n" +
+    PY_CLUE06:
+      "#!/usr/bin/env python3\n" +
       "# 반포대교 달빛무지개분수 안내 스크립트\n" +
-      "# 직접 읽는 대신 'perl Clue06.pl' 또는 'perl Clue06.pl > Clue06_J.txt'로 실행해 보세요.\n" +
-      "use strict;\n" +
-      "use warnings;\n" +
-      "print_fountain_message();\n",
+      "# 직접 읽는 대신 'python Clue06.py' 또는 'python Clue06.py > Clue06_J.txt'로 실행해 보세요.\n" +
+      "def main():\n" +
+      "    print_fountain_message()\n\n" +
+      "if __name__ == '__main__':\n" +
+      "    main()\n",
 
-    PERL_REALCLUE11:
-      "#!/usr/bin/env perl\n" +
+    PY_REALCLUE11:
+      "#!/usr/bin/env python3\n" +
       "# 홍대 게시판 정리 확인 스크립트\n" +
-      "use strict;\n" +
-      "use warnings;\n" +
-      "if (-e 'falseClue11.txt') {\n" +
-      "    die \"먼저 falseClue11.txt를 rm으로 제거하세요.\\n\";\n" +
-      "}\n" +
-      "deliver_clue_to_totebag('Clue11_N.txt');\n",
+      "from pathlib import Path\n\n" +
+      "if Path('falseClue11.txt').exists():\n" +
+      "    raise SystemExit('먼저 falseClue11.txt를 rm으로 제거하세요.')\n" +
+      "deliver_clue_to_totebag('Clue11_N.txt')\n",
 
-    PERL_OPENLOCK:
-      "#!/usr/bin/env perl\n" +
+    PY_OPENLOCK:
+      "#!/usr/bin/env python3\n" +
       "# 광장시장 해치 자물쇠 검증 스크립트\n" +
-      "use strict;\n" +
-      "use warnings;\n" +
-      "open my $fh, '<', 'key.txt' or die \"key.txt를 열 수 없습니다.\\n\";\n" +
-      "chomp(my $key = <$fh> // '');\n" +
-      "unlock_if_valid($key);\n",
+      "from pathlib import Path\n\n" +
+      "key = Path('key.txt').read_text(encoding='utf-8').strip()\n" +
+      "unlock_if_valid(key)\n",
 
     TREASURE:
       "광장시장의 황금 지도함을 열었습니다!\n\n" +
@@ -876,11 +873,11 @@ const T = {
     CLUE05:
       "Found taped beneath a riverside bench at Hangang Park as evening ferries glide past! Copy Clue05_G.txt into ~/toteBag first.\n\n" +
       "Just upriver at Banpo Bridge (banpoBridge), the Moonlight Rainbow Fountain is ready for its night show. Head one step east (eastOneStep) and one step south (southOneStep).\n" +
-      "An automated fountain script (Clue06.pl) waits there. Run 'perl Clue06.pl' to see the message it projects.\n",
+      "An automated Python fountain script (Clue06.py) waits there. Run 'python Clue06.py' to see the message it projects.\n",
 
     CLUE06_OUT:
       "The Moonlight Rainbow Fountain flashes a luminous message over the river, and fades as soon as the spray stops! Screen output (STDOUT) vanishes unless you redirect it to a file.\n" +
-      "Run 'perl Clue06.pl > Clue06_J.txt' to capture the output into Clue06_J.txt, then copy it into ~/toteBag.\n\n" +
+      "Run 'python Clue06.py > Clue06_J.txt' to capture the output into Clue06_J.txt, then copy it into ~/toteBag.\n\n" +
       "Next, cross north of the river to Bukchon Hanok Village (bukchon): five steps north (northFiveSteps) and one step west (westOneStep).\n",
 
     CLUE07:
@@ -903,16 +900,16 @@ const T = {
       "Head across town to lively Hongdae (hongdae): one step north (northOneStep) and four steps east (eastFourSteps).\n",
 
     FALSE11:
-      "Just an old indie-concert flyer! Nothing hidden here. Try running realClue11.pl with perl.\n",
+      "Just an old indie-concert flyer! Nothing hidden here. Try running realClue11.py with python.\n",
 
-    PERL11_RM:
+    PY11_RM:
       "The stray flyer (falseClue11.txt) is still covering the bulletin board.\n" +
-      "Remove it with 'rm falseClue11.txt', then run 'perl realClue11.pl' again.\n",
+      "Remove it with 'rm falseClue11.txt', then run 'python realClue11.py' again.\n",
 
-    PERL11_DEL1:
+    PY11_DEL1:
       "Wait, you deleted falseClue11.txt! Hurry, check the Trash to restore it!\n",
 
-    PERL11_DEL2:
+    PY11_DEL2:
       "Just kidding! In Unix, rm has no Trash and no undo. Once a file is unlinked, it is gone permanently, so always double-check paths before running rm (especially rm -rf).\n" +
       "Your real Clue11_N.txt has already been placed safely inside ~/toteBag. Run 'cd ~/toteBag' and read it!\n",
 
@@ -936,7 +933,7 @@ const T = {
     XMARKS:
       "Behind a warm bindaetteok alley in Gwangjang Market sits an antique mother-of-pearl wooden chest!\n" +
       "Engraved on its brass combination lock are the words: 'Haechi guards the key number.'\n" +
-      "Search this 892-line merchant ledger for 'haechi' using grep (grep haechi xMarksTheSpot.txt), save the matching number in key.txt (via nano key.txt or echo <number> > key.txt), then run 'perl openLock.pl'.\n",
+      "Search this 892-line merchant ledger for 'haechi' using grep (grep haechi xMarksTheSpot.txt), save the matching number in key.txt (via nano key.txt or echo <number> > key.txt), then run 'python openLock.py'.\n",
 
     LOCK_OK:
       "Click! The brass Haechi lock springs open and reveals openTheBox.txt.\n" +
@@ -948,32 +945,29 @@ const T = {
     LOCK_NOKEY:
       "key.txt is empty. Write the secret number into key.txt first.\n",
 
-    PERL_CLUE06:
-      "#!/usr/bin/env perl\n" +
+    PY_CLUE06:
+      "#!/usr/bin/env python3\n" +
       "# Banpo Bridge Moonlight Rainbow Fountain controller script\n" +
-      "# Run 'perl Clue06.pl' or 'perl Clue06.pl > Clue06_J.txt' instead of reading the source.\n" +
-      "use strict;\n" +
-      "use warnings;\n" +
-      "print_fountain_message();\n",
+      "# Run 'python Clue06.py' or 'python Clue06.py > Clue06_J.txt' instead of reading the source.\n" +
+      "def main():\n" +
+      "    print_fountain_message()\n\n" +
+      "if __name__ == '__main__':\n" +
+      "    main()\n",
 
-    PERL_REALCLUE11:
-      "#!/usr/bin/env perl\n" +
+    PY_REALCLUE11:
+      "#!/usr/bin/env python3\n" +
       "# Hongdae bulletin board cleanup check\n" +
-      "use strict;\n" +
-      "use warnings;\n" +
-      "if (-e 'falseClue11.txt') {\n" +
-      "    die \"Remove falseClue11.txt with rm first.\\n\";\n" +
-      "}\n" +
-      "deliver_clue_to_totebag('Clue11_N.txt');\n",
+      "from pathlib import Path\n\n" +
+      "if Path('falseClue11.txt').exists():\n" +
+      "    raise SystemExit('Remove falseClue11.txt with rm first.')\n" +
+      "deliver_clue_to_totebag('Clue11_N.txt')\n",
 
-    PERL_OPENLOCK:
-      "#!/usr/bin/env perl\n" +
+    PY_OPENLOCK:
+      "#!/usr/bin/env python3\n" +
       "# Gwangjang Market Haechi brass lock verifier\n" +
-      "use strict;\n" +
-      "use warnings;\n" +
-      "open my $fh, '<', 'key.txt' or die \"Cannot open key.txt\\n\";\n" +
-      "chomp(my $key = <$fh> // '');\n" +
-      "unlock_if_valid($key);\n",
+      "from pathlib import Path\n\n" +
+      "key = Path('key.txt').read_text(encoding='utf-8').strip()\n" +
+      "unlock_if_valid(key)\n",
 
     TREASURE:
       "YOU UNLOCKED THE GOLDEN MAP BOX AT GWANGJANG MARKET!\n\n" +
@@ -994,7 +988,7 @@ function rc(text) {
 const foundClues = new Array(14).fill(false);
 const foundEggs = { yeouido: false, lotte: false, naksan: false };
 let nabiMoodTimer = null;
-let perl11Timer = null;
+let py11Timer = null;
 let activeSceneTimer = null;
 
 function stopActiveScene() {
@@ -1833,7 +1827,7 @@ function setupGame() {
   c4dir.children['Clue04_N_78.txt'].content = '__CLUE04__';
 
   mkNode(resolve('hangangPark/westThreeSteps/northTwoSteps'), 'Clue05_G.txt', 'file', '__CLUE05__');
-  mkNode(resolve('banpoBridge/eastOneStep/southOneStep'), 'Clue06.pl', 'file', '__PERL_CLUE06__');
+  mkNode(resolve('banpoBridge/eastOneStep/southOneStep'), 'Clue06.py', 'file', '__PY_CLUE06__');
   mkNode(resolve('bukchon/northFiveSteps/westOneStep'), 'Clue07_A.txt', 'file', '__CLUE07__');
   mkNode(resolve('seoulForest/northFiveSteps/atThreeOClockFollowTheGinkgoShadowBesideTheDeerEnclosure'), 'Clue08_N.txt', 'file', '__CLUE08__');
   mkNode(resolve('cheonggye/eastThreeSteps/closeEyesAndWalkTowardsTheSoundOfTheCheonggyeStream'), 'Clue09_G.txt', 'file', '__CLUE09__');
@@ -1841,7 +1835,7 @@ function setupGame() {
 
   const c11dir = resolve('hongdae/northOneStep/eastFourSteps');
   mkNode(c11dir, 'falseClue11.txt', 'file', '__FALSE11__');
-  mkNode(c11dir, 'realClue11.pl', 'file', '__PERL_REALCLUE11__');
+  mkNode(c11dir, 'realClue11.py', 'file', '__PY_REALCLUE11__');
   mkNode(resolve('hongdae/southThreeSteps/westThreeSteps'), 'Clue11_N.txt', 'file', '__CLUE11__');
 
   const c12dir = resolve('bukhansan/southTwoSteps/westFourSteps');
@@ -1872,7 +1866,7 @@ function setupGame() {
   for (let i = 0; i < 325; i++) xc += makeRow();
   mkNode(finalDir, 'xMarksTheSpot.txt', 'file', xc);
   mkNode(finalDir, 'key.txt', 'file', '');
-  mkNode(finalDir, 'openLock.pl', 'file', '__PERL_OPENLOCK__');
+  mkNode(finalDir, 'openLock.py', 'file', '__PY_OPENLOCK__');
 }
 
 // ===== Terminal =====
@@ -1977,7 +1971,7 @@ function runCmd(input) {
 
 function fmtLong(e) {
   const d = e.type === 'dir';
-  const perm = d ? 'drwxr-xr-x' : e.name.endsWith('.pl') ? '-rwxr-xr-x' : '-rw-r--r--';
+  const perm = d ? 'drwxr-xr-x' : e.name.endsWith('.py') ? '-rwxr-xr-x' : '-rw-r--r--';
   const links = d ? String(Object.keys(e.children).length + 2).padStart(2) : ' 1';
   return perm + ' ' + links + ' explorer seoul ' + String(fileSize(e)).padStart(6) + ' Apr  1 12:00 ' + e.name;
 }
@@ -2051,7 +2045,7 @@ const cmdHandlers = {
         const line = lines[idx];
         const nm = entry.name;
         const prefix = esc(line.slice(0, line.length - nm.length));
-        const cls = entry.type === 'dir' ? 'dir' : nm.endsWith('.pl') ? 'exec' : nm.endsWith('.gz') ? 'gz' : '';
+        const cls = entry.type === 'dir' ? 'dir' : nm.endsWith('.py') ? 'exec' : nm.endsWith('.gz') ? 'gz' : '';
         htmlLines.push(cls ? prefix + '<span class="' + cls + '">' + esc(nm) + '</span>' : prefix + esc(nm));
       });
       return { text: htmlLines.join('\n'), plain, html: true };
@@ -2062,7 +2056,7 @@ const cmdHandlers = {
     entries.forEach((e, i) => {
       const rawDisp = e.name + (e.type === 'dir' ? '/' : '');
       const pad = ' '.repeat(Math.max(1, maxL - rawDisp.length));
-      const cls = e.type === 'dir' ? 'dir' : e.name.endsWith('.pl') ? 'exec' : e.name.endsWith('.gz') ? 'gz' : '';
+      const cls = e.type === 'dir' ? 'dir' : e.name.endsWith('.py') ? 'exec' : e.name.endsWith('.gz') ? 'gz' : '';
       html += (cls ? '<span class="' + cls + '">' + esc(rawDisp) + '</span>' : esc(rawDisp)) + pad;
       plain += rawDisp + pad;
       if ((i + 1) % cols === 0 && i < entries.length - 1) { html += '\n'; plain += '\n'; }
@@ -2269,25 +2263,26 @@ const cmdHandlers = {
     delete n.parent.children[n.name];
     mkNode(n.parent, newName, 'file', content);
   },
-  perl(args) {
-    if (!args.length) return 'Usage: perl script.pl';
+  python(args) {
+    if (!args.length) return 'Usage: python script.py';
     const n = resolve(args[0]);
-    if (!n) return 'Can\'t open perl script "' + args[0] + '": No such file or directory';
-    if (n.content === '__PERL_CLUE06__') {
+    if (!n) return "python: can't open file '" + args[0] + "': [Errno 2] No such file or directory";
+    if (n.type === 'dir') return "python: '" + args[0] + "' is a directory";
+    if (n.content === '__PY_CLUE06__') {
       markClue(5);
       return T[lang].CLUE06_OUT;
     }
-    if (n.content === '__PERL_REALCLUE11__') {
-      if (n.parent.children['falseClue11.txt']) return T[lang].PERL11_RM;
+    if (n.content === '__PY_REALCLUE11__') {
+      if (n.parent.children['falseClue11.txt']) return T[lang].PY11_RM;
       const clue11 = resolve(HOME_PATH + '/hongdae/southThreeSteps/westThreeSteps/Clue11_N.txt');
       let bag = resolve('toteBag', homeNode);
       if (!bag) bag = mkNode(homeNode, 'toteBag', 'dir');
       if (clue11 && bag.type === 'dir') mkNode(bag, 'Clue11_N.txt', 'file', clue11.content);
-      clearTimeout(perl11Timer);
-      perl11Timer = setTimeout(() => { print(T[lang].PERL11_DEL2); }, 1400);
-      return T[lang].PERL11_DEL1;
+      clearTimeout(py11Timer);
+      py11Timer = setTimeout(() => { print(T[lang].PY11_DEL2); }, 1400);
+      return T[lang].PY11_DEL1;
     }
-    if (n.content === '__PERL_OPENLOCK__') {
+    if (n.content === '__PY_OPENLOCK__') {
       const kf = resolve('key.txt', n.parent);
       if (!kf || !kf.content.trim()) return T[lang].LOCK_NOKEY;
       if (/1394/.test(kf.content)) {
@@ -2296,8 +2291,9 @@ const cmdHandlers = {
       }
       return T[lang].LOCK_FAIL;
     }
-    return 'perl: cannot execute script';
+    return 'python: cannot execute script';
   },
+  python3(args) { return cmdHandlers.python(args); },
   less(args) { if (!args.length) return 'Missing filename'; openLess(args[0]); },
   more(args) { if (!args.length) return 'Missing filename'; openLess(args[0]); },
   nano(args) { openNano(args[0] || ''); },
@@ -2327,7 +2323,7 @@ const cmdHandlers = {
         '            echo text > file ' + (k ? '출력 리다이렉션' : 'Redirect output to file') + '\n\n' +
         '<span class="dir">' + (k ? '검색' : 'Search') + ':</span>    grep [-in] pat f ' + (k ? '문자열 검색' : 'Search matching lines') + '\n' +
         '<span class="dir">' + (k ? '압축' : 'Zip') + ':</span>      gunzip file.gz   ' + (k ? 'gzip 압축 해제' : 'Decompress .gz archive') + '\n' +
-        '<span class="dir">' + (k ? '실행' : 'Run') + ':</span>      perl script.pl   ' + (k ? 'Perl 스크립트 실행' : 'Run Perl script') + '\n\n' +
+        '<span class="dir">' + (k ? '실행' : 'Run') + ':</span>      python script.py ' + (k ? 'Python 스크립트 실행 (python3 지원)' : 'Run Python script (python3 supported)') + '\n\n' +
         '<span class="dir">' + (k ? '기타' : 'Etc') + ':</span>      clear / history / reset\n\n' +
         '<span class="system">' + (k ? '팁: Tab 키로 긴 서울 경로 자동완성, ↑↓ 키로 이전 명령어 불러오기' : 'Tip: Press Tab to autocomplete long Seoul paths, ↑↓ for command history') + '</span>\n',
       html: true
@@ -2348,7 +2344,8 @@ const cmdHandlers = {
         head: 'HEAD(1)\n\n    head [-n N] file\n    파일의 처음 N줄을 출력합니다. 기본값은 10줄입니다.',
         wc: 'WC(1)\n\n    wc [-l] file\n    줄 수, 단어 수, 바이트 수를 출력합니다.',
         gunzip: 'GUNZIP(1)\n\n    gunzip file.gz\n    .gz 압축 파일의 압축을 풉니다.',
-        perl: 'PERL(1)\n\n    perl script.pl\n    Perl 스크립트를 실행합니다.',
+        python: 'PYTHON(1)\n\n    python script.py (또는 python3 script.py)\n    Python 스크립트를 실행합니다.',
+        python3: 'PYTHON3(1)\n\n    python3 script.py\n    Python 스크립트를 실행합니다.',
         less: 'LESS(1)\n\n    less [file]\n    페이저로 파일을 읽습니다. q 종료, / 검색, n 다음, Space/b 쪽 이동',
         nano: 'NANO(1)\n\n    nano [file]\n    텍스트 편집기를 엽니다. Ctrl+S 저장, Ctrl+X 저장 후 종료',
         mkdir: 'MKDIR(1)\n\n    mkdir [-p] name\n    새 디렉터리를 만듭니다.',
@@ -2368,7 +2365,8 @@ const cmdHandlers = {
         head: 'HEAD(1)\n\n    head [-n N] file\n    Print the first N lines of a file (default 10).',
         wc: 'WC(1)\n\n    wc [-l] file\n    Count lines, words, and bytes.',
         gunzip: 'GUNZIP(1)\n\n    gunzip file.gz\n    Decompress a .gz archive.',
-        perl: 'PERL(1)\n\n    perl script.pl\n    Execute a Perl script.',
+        python: 'PYTHON(1)\n\n    python script.py (or python3 script.py)\n    Execute a Python script.',
+        python3: 'PYTHON3(1)\n\n    python3 script.py\n    Execute a Python script.',
         less: 'LESS(1)\n\n    less [file]\n    Browse a file page by page (q quit, / search, n next, Space/b page).',
         nano: 'NANO(1)\n\n    nano [file]\n    Open plain-text editor (Ctrl+S save, Ctrl+X save and exit).',
         mkdir: 'MKDIR(1)\n\n    mkdir [-p] name\n    Create a new directory.',
@@ -2611,7 +2609,7 @@ function showWelcome() {
 
 function resetGame() {
   stopActiveScene();
-  clearTimeout(perl11Timer);
+  clearTimeout(py11Timer);
   clearTimeout(nabiMoodTimer);
   outputEl.innerHTML = '';
   foundClues.fill(false);

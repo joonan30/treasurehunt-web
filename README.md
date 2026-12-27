@@ -17,7 +17,7 @@ This browser-based interactive Unix tutorial places learners inside a 15,874-dir
 1. [서울 유닉스 보물찾기 열기](https://joonan30.github.io/treasurehunt-web/)
 2. `cat Clue01_G.txt` 를 입력해 종로 지도방에 남은 첫 편지 읽기
 3. 서울 명소 13곳을 돌며 유닉스 명령어로 단서를 모으고 13글자 암호 해독하기
-4. 최종 목적지에서 `grep`으로 해치(`haechi`) 열쇠 번호를 찾아 `key.txt`에 저장하고 `perl openLock.pl`로 황금 지도함 열기
+4. 최종 목적지에서 `grep`으로 해치(`haechi`) 열쇠 번호를 찾아 `key.txt`에 저장하고 `python openLock.py`로 황금 지도함 열기
 
 ## 익히는 명령어
 
@@ -31,7 +31,7 @@ This browser-based interactive Unix tutorial places learners inside a 15,874-dir
 | `mv` | 파일 이동과 이름 변경 |
 | `rm` | 영구 삭제 (휴지통 없음) |
 | `gunzip` | `.gz` 압축 해제 |
-| `perl` | Perl 스크립트 실행과 `>` 출력 리다이렉션 |
+| `python` / `python3` | Python 스크립트 실행과 `>` 출력 리다이렉션 |
 | `tail` / `head` | 파일 끝부분, 앞부분 확인 |
 | `grep` | 대용량 파일에서 문자열 검색 (`-i`, `-n` 지원) |
 | `nano` / `less` | 내장 텍스트 편집기와 페이저 |
