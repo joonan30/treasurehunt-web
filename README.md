@@ -8,9 +8,9 @@
 
 ## 소개
 
-도시 지도 제작자 서윤이 서울 전역 33개 명소와 15,874개 가상 디렉터리 속에 13개의 현장 메모와 황금 서울 지도함을 숨겨 두었습니다. 종로 지도방의 첫 편지에서 출발해 남산서울타워, 광화문, 인사동, 한강공원, 반포대교, 북촌 한옥마을, 서울숲, 청계천, 롯데월드타워, 홍대, 북한산, 성수동을 거쳐 최종 목적지인 광장시장의 보물함을 여는 14단계 모험으로 구성되어 있습니다.
+도시 지도 제작자 태연이 서울 전역 33개 명소와 15,874개 가상 디렉터리 속에 13개의 현장 메모와 황금 서울 지도함을 숨겨 두었습니다. 종로 지도방의 첫 편지에서 출발해 남산서울타워, 광화문, 인사동, 한강공원, 반포대교, 북촌 한옥마을, 서울숲, 청계천, 롯데월드타워, 홍대, 북한산, 성수동을 거쳐 최종 목적지인 광장시장의 보물함을 여는 14단계 모험으로 구성되어 있습니다.
 
-This browser-based interactive Unix tutorial places learners inside a 15,874-directory virtual filesystem modeled after 33 Seoul landmarks. Follow urban cartographer Seoyun's 13 field notes from Jongno through Namsan Seoul Tower, Gwanghwamun, Insadong, Hangang Park, Banpo Bridge, Bukchon Hanok Village, Seoul Forest, Cheonggyecheon, Lotte World Tower, Hongdae, Bukhansan, and Seongsu to decode the cipher and unlock the Golden Map Box at Gwangjang Market.
+This browser-based interactive Unix tutorial places learners inside a 15,874-directory virtual filesystem modeled after 33 Seoul landmarks. Follow urban cartographer Taeyeon's 13 field notes from Jongno through Namsan Seoul Tower, Gwanghwamun, Insadong, Hangang Park, Banpo Bridge, Bukchon Hanok Village, Seoul Forest, Cheonggyecheon, Lotte World Tower, Hongdae, Bukhansan, and Seongsu to decode the cipher and unlock the Golden Map Box at Gwangjang Market.
 
 ## 플레이 방법
 
